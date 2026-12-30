@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="aq-drop-fav" x1="8" y1="4" x2="32" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="52%" stop-color="#0369a1" />
+      <stop offset="100%" stop-color="#0d9488" />
+    </linearGradient>
+    <linearGradient id="aq-wave-fav" x1="6" y1="22" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" />
+      <stop offset="100%" stop-color="#0891b2" />
+    </linearGradient>
+    <clipPath id="aq-clip-fav">
+      <path d="M20 3.5C20 3.5 7.5 17.6 7.5 25.5C7.5 32.4 13.1 37 20 37C26.9 37 32.5 32.4 32.5 25.5C32.5 17.6 20 3.5 20 3.5Z" />
+    </clipPath>
+  </defs>
+  <path
+    d="M20 3.5C20 3.5 7.5 17.6 7.5 25.5C7.5 32.4 13.1 37 20 37C26.9 37 32.5 32.4 32.5 25.5C32.5 17.6 20 3.5 20 3.5Z"
+    fill="url(#aq-drop-fav)"
+  />
+  <g clip-path="url(#aq-clip-fav)">
+    <path
+      d="M4 25.2C8.5 22.1 13.2 22.2 17.8 25.3C22.4 28.4 27.6 28.6 36 24.4V39H4V25.2Z"
+      fill="url(#aq-wave-fav)"
+      opacity="0.9"
+    />
+    <path
+      d="M5.5 25.6C9.7 22.7 13.9 22.8 18.2 25.7C22.5 28.6 27.2 28.8 34.5 25"
+      stroke="#ffffff"
+      stroke-width="2.1"
+      stroke-linecap="round"
+    />
+    <path
+      d="M6.5 30.8C10.8 28.4 15.1 28.6 19.6 31C23.8 33.2 28.2 33.1 33.5 30.6"
+      stroke="#ffffff"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      opacity="0.55"
+    />
+  </g>
+  <path
+    d="M15.4 15.5C13.8 18.1 12.6 20.6 12.3 22.5"
+    stroke="#ffffff"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    opacity="0.45"
+  />
+</svg>

@@ -1,0 +1,835 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-display: "Outfit", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ocean: #06253c;
+  --color-ocean-deep: #041628;
+  --color-ocean-mid: #0a3454;
+  --color-ocean-card: #0a2540;
+  --color-lagoon: #0284c7;
+  --color-lagoon-hover: #0369a1;
+  --color-turquoise: #06b6d4;
+  --color-teal: #0d9488;
+  --color-teal-hover: #0f766e;
+  --color-sky-soft: #e3f3fc;
+  --color-canvas: #eef7fc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #eef7fc;
+    color: #06253c;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html[lang="si"] body,
+  html[lang="ta"] body {
+    line-height: 1.62;
+  }
+
+  html[lang="si"] h1,
+  html[lang="ta"] h1 {
+    line-height: 1.24 !important;
+  }
+
+  body {
+    background-color: #eef7fc;
+    color: #06253c;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.aq-leaflet-map {
+  height: 380px;
+  width: 100%;
+  border-radius: 0.875rem;
+  z-index: 1;
+}
+
+/* Alternating Light & Dark Section Gradients */
+.aq-bg-sky-wash {
+  background: linear-gradient(180deg, #f3f9fe 0%, #e8f4fc 55%, #edf8fa 100%);
+}
+
+.aq-bg-light-band {
+  background: linear-gradient(180deg, #f8fcff 0%, #eef7fc 58%, #e4f4f7 100%);
+}
+
+.aq-bg-teal-mist {
+  background: linear-gradient(135deg, #041426 0%, #083050 52%, #0a5c61 100%);
+}
+
+.aq-bg-dark-band {
+  background: radial-gradient(circle at 14% 25%, rgba(6, 182, 212, 0.2), transparent 46%),
+    radial-gradient(circle at 86% 78%, rgba(20, 184, 166, 0.18), transparent 48%),
+    linear-gradient(135deg, #041323 0%, #082745 54%, #063d49 100%);
+}
+
+.aq-bg-aqua-soft {
+  background: radial-gradient(circle at 20% 18%, rgba(14, 165, 233, 0.22), transparent 44%),
+    radial-gradient(circle at 80% 82%, rgba(20, 184, 166, 0.22), transparent 46%),
+    linear-gradient(135deg, #05182b 0%, #0a3454 52%, #074f56 100%);
+}
+
+.aq-bg-footer {
+  background: linear-gradient(135deg, #041221 0%, #07243f 56%, #073f4b 100%);
+}
+
+.aq-hero-gradient-bg {
+  background:
+    radial-gradient(ellipse 75% 65% at 76% 44%, rgba(6, 182, 212, 0.22), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 14% 82%, rgba(13, 148, 136, 0.2), transparent 64%),
+    linear-gradient(
+      118deg,
+      rgba(3, 16, 30, 0.94) 0%,
+      rgba(6, 38, 66, 0.88) 48%,
+      rgba(7, 84, 98, 0.78) 100%
+    );
+}
+
+.aq-navbar-bg {
+  background: linear-gradient(
+    90deg,
+    rgba(4, 17, 33, 0.96) 0%,
+    rgba(7, 38, 66, 0.95) 52%,
+    rgba(7, 58, 70, 0.95) 100%
+  );
+  box-shadow: 0 8px 28px -12px rgba(6, 182, 212, 0.3);
+  transition: box-shadow 260ms ease, background 260ms ease, border-color 260ms ease;
+}
+
+.aq-navbar-scrolled {
+  box-shadow: 0 12px 32px -10px rgba(3, 14, 28, 0.6), 0 4px 20px -10px rgba(34, 211, 238, 0.38);
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+/* Soft luminous backdrop behind animated logo on dark navbar */
+.aq-logo-glow {
+  filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.38));
+}
+
+/* Balanced Light & Selected Dark Card Surfaces */
+.aq-light-card {
+  background: #ffffff;
+  border: 1px solid rgba(125, 211, 252, 0.48);
+  box-shadow: 0 12px 28px -16px rgba(6, 40, 61, 0.16);
+}
+
+.aq-dark-card {
+  background: linear-gradient(160deg, #082744 0%, #05192e 65%, #063340 100%);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 18px 34px -18px rgba(3, 14, 28, 0.65);
+}
+
+.aq-input-light {
+  background-color: #f7fbff;
+  border: 1px solid #bae6fd;
+  color: #06253c;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.aq-input-light::placeholder {
+  color: #64748b;
+}
+
+.aq-input-light:hover {
+  border-color: #7dd3fc;
+}
+
+.aq-input-light:focus {
+  border-color: #0284c7;
+  background-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2), 0 4px 12px -6px rgba(2, 132, 199, 0.24);
+}
+
+/* Subtle interactive elevation & glowing nav underline */
+.aq-card-lift {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aq-card-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(6, 182, 212, 0.55);
+  box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.28);
+}
+
+.aq-icon-bob {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aq-card-lift:hover .aq-icon-bob,
+.group:hover .aq-icon-bob {
+  transform: translateY(-2px) scale(1.07);
+}
+
+.aq-img-zoom {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .aq-img-zoom,
+.aq-img-zoom:hover {
+  transform: scale(1.05);
+}
+
+.aq-btn-glow {
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.aq-btn-glow:hover:not(:disabled) {
+  transform: translateY(-1.5px) scale(1.015);
+  box-shadow: 0 12px 26px -6px rgba(6, 182, 212, 0.48);
+  filter: brightness(1.05);
+}
+
+.aq-btn-glow:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+  box-shadow: 0 4px 12px -4px rgba(6, 182, 212, 0.35);
+}
+
+.aq-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease,
+    border-color 180ms ease, color 180ms ease;
+}
+
+.aq-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.aq-nav-link {
+  position: relative;
+}
+
+.aq-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #38bdf8, #22d3ee, #2dd4bf);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.72);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aq-nav-link:hover::after,
+.aq-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Smooth fade-in and slide-up entrance */
+@keyframes aqFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aq-fade-up {
+  animation: aqFadeUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.aq-delay-1 {
+  animation-delay: 80ms;
+}
+
+.aq-delay-2 {
+  animation-delay: 160ms;
+}
+
+.aq-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Gentle ambient shimmer for ocean-teal banners */
+@keyframes aqAmbientFlow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate(18px, -12px) scale(1.08);
+    opacity: 0.38;
+  }
+}
+
+.aq-ambient-orb {
+  animation: aqAmbientFlow 9s ease-in-out infinite;
+}
+
+/* Scroll-triggered reveal transitions */
+.aq-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 560ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aq-reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth animated progress bar fill */
+.aq-progress-bar {
+  transition: width 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth page-view transition */
+@keyframes aqPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aq-page-enter {
+  animation: aqPageEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth mobile drawer expand/collapse */
+.aq-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease;
+}
+
+.aq-drawer[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.aq-drawer-inner {
+  overflow: hidden;
+}
+
+/* Subtle alert & success checkmark animations */
+@keyframes aqAlertIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.aq-alert-in {
+  animation: aqAlertIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes aqPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.aq-pop-in {
+  animation: aqPopIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  header,
+  footer {
+    display: none !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Full-Symbol Falling Water-Droplet Logo Physics (2.9s seamless loop) */
+@keyframes aqWholeDropFall {
+  0% {
+    /* Poised slightly above normal position */
+    transform: translateY(-10.5px) scale(0.98, 1.02);
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    /* Brief heavy gathering before release */
+    transform: translateY(-9.2px) scale(1.03, 0.97);
+    animation-timing-function: cubic-bezier(0.64, 0, 0.98, 0.35);
+  }
+  27% {
+    /* Sudden gravity-accelerated plunge with vertical stretch */
+    transform: translateY(7.4px) scale(0.84, 1.22);
+    animation-timing-function: cubic-bezier(0.75, 0, 1, 1);
+  }
+  30% {
+    /* Water surface impact squash */
+    transform: translateY(8.3px) scale(1.32, 0.68);
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  43% {
+    /* Primary elastic rebound upward */
+    transform: translateY(-4.4px) scale(0.9, 1.13);
+    animation-timing-function: cubic-bezier(0.55, 0.04, 0.9, 0.4);
+  }
+  54% {
+    /* Secondary softer surface tap */
+    transform: translateY(2.6px) scale(1.1, 0.91);
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  64% {
+    /* Micro settling lift */
+    transform: translateY(-1.3px) scale(0.97, 1.03);
+    animation-timing-function: ease-in-out;
+  }
+  72%, 82% {
+    /* Clean rest at original logo position */
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    /* Smooth return above normal for seamless next drop */
+    transform: translateY(-10.5px) scale(0.98, 1.02);
+  }
+}
+
+@keyframes aqDropShadow {
+  0%, 10% {
+    transform: scale(0.48);
+    opacity: 0.14;
+    animation-timing-function: cubic-bezier(0.64, 0, 0.98, 0.35);
+  }
+  30% {
+    transform: scale(1.38);
+    opacity: 0.38;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  43% {
+    transform: scale(0.62);
+    opacity: 0.18;
+    animation-timing-function: ease-in;
+  }
+  54% {
+    transform: scale(1.06);
+    opacity: 0.28;
+    animation-timing-function: ease-out;
+  }
+  72%, 82% {
+    transform: scale(0.82);
+    opacity: 0.22;
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: scale(0.48);
+    opacity: 0.14;
+  }
+}
+
+@keyframes aqLogoRippleOuter {
+  0%, 28% {
+    transform: scale(0.14);
+    opacity: 0;
+  }
+  31% {
+    opacity: 0.95;
+  }
+  68%, 100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes aqLogoRippleInner {
+  0%, 31% {
+    transform: scale(0.14);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.88;
+  }
+  65%, 100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes aqLogoRippleBounce {
+  0%, 52% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  56% {
+    opacity: 0.65;
+  }
+  78%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes aqSplashCrown {
+  0%, 28% {
+    transform: translateY(2px) scaleX(0.4) scaleY(0.15);
+    opacity: 0;
+  }
+  33% {
+    transform: translateY(0) scaleX(1.08) scaleY(1.1);
+    opacity: 0.95;
+  }
+  42% {
+    transform: translateY(1px) scaleX(1.32) scaleY(0.45);
+    opacity: 0.35;
+  }
+  48%, 100% {
+    transform: translateY(2px) scaleX(1.45) scaleY(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes aqSplashLeft {
+  0%, 28% {
+    transform: translate(0, 0) scale(0.25);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-8px, -10.5px) scale(1.08);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.5);
+  }
+  46% {
+    opacity: 0.85;
+    transform: translate(-13.8px, -6.2px) scale(0.82);
+    animation-timing-function: ease-in;
+  }
+  58%, 100% {
+    opacity: 0;
+    transform: translate(-16.5px, 2.5px) scale(0.2);
+  }
+}
+
+@keyframes aqSplashRight {
+  0%, 28% {
+    transform: translate(0, 0) scale(0.25);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.16, 0.9, 0.3, 1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(8.2px, -10.2px) scale(1.08);
+    animation-timing-function: cubic-bezier(0.55, 0.05, 0.9, 0.5);
+  }
+  46% {
+    opacity: 0.85;
+    transform: translate(14px, -5.8px) scale(0.82);
+    animation-timing-function: ease-in;
+  }
+  58%, 100% {
+    opacity: 0;
+    transform: translate(16.8px, 2.6px) scale(0.2);
+  }
+}
+
+@keyframes aqSplashArcLeft {
+  0%, 29% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.15, 0.88, 0.3, 1);
+  }
+  37% {
+    opacity: 0.96;
+    transform: translate(-4.8px, -14.2px) scale(1.04);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.45);
+  }
+  51%, 100% {
+    opacity: 0;
+    transform: translate(-8.6px, 0.8px) scale(0.22);
+  }
+}
+
+@keyframes aqSplashArcRight {
+  0%, 29% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.15, 0.88, 0.3, 1);
+  }
+  37% {
+    opacity: 0.96;
+    transform: translate(5px, -13.6px) scale(1.04);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.45);
+  }
+  51%, 100% {
+    opacity: 0;
+    transform: translate(8.8px, 1px) scale(0.22);
+  }
+}
+
+@keyframes aqSplashSprayLeft {
+  0%, 29% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.9;
+    transform: translate(-11px, -4.6px) scale(1.02);
+  }
+  52%, 100% {
+    opacity: 0;
+    transform: translate(-19px, 1.8px) scale(0.15);
+  }
+}
+
+@keyframes aqSplashSprayRight {
+  0%, 29% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0;
+  }
+  36% {
+    opacity: 0.9;
+    transform: translate(11.2px, -4.4px) scale(1.02);
+  }
+  52%, 100% {
+    opacity: 0;
+    transform: translate(19.2px, 2px) scale(0.15);
+  }
+}
+
+@keyframes aqLogoWave {
+  0%, 100% {
+    transform: translateX(-1.9px);
+  }
+  50% {
+    transform: translateX(1.9px);
+  }
+}
+
+.aq-whole-drop {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  will-change: transform;
+  animation: aqWholeDropFall 2.9s linear infinite;
+}
+
+.aq-drop-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqDropShadow 2.9s linear infinite;
+}
+
+.aq-logo-ripple-outer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqLogoRippleOuter 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.aq-logo-ripple-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqLogoRippleInner 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.aq-logo-ripple-bounce {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqLogoRippleBounce 2.9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.aq-splash-crown {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: aqSplashCrown 2.9s ease-out infinite;
+}
+
+.aq-splash-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashLeft 2.9s linear infinite;
+}
+
+.aq-splash-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashRight 2.9s linear infinite;
+}
+
+.aq-splash-arc-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashArcLeft 2.9s linear infinite;
+}
+
+.aq-splash-arc-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashArcRight 2.9s linear infinite;
+}
+
+.aq-splash-spray-left {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashSprayLeft 2.9s cubic-bezier(0.2, 0.85, 0.35, 1) infinite;
+}
+
+.aq-splash-spray-right {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqSplashSprayRight 2.9s cubic-bezier(0.2, 0.85, 0.35, 1) infinite;
+}
+
+.aq-logo-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aqLogoWave 3.2s ease-in-out infinite;
+}
+
+/* Homepage Hero Concentric Circular Water Orbit Animation */
+@keyframes aqOrbitSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aqOrbitSpinCCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes aqOrbitRipple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes aqOrbitGlowPulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes aqOrbitBob {
+  0%, 100% {
+    transform: translateY(-2.5px);
+  }
+  50% {
+    transform: translateY(2.5px);
+  }
+}
+
+@keyframes aqOrbitNodeRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.68;
+  }
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.aq-orbit-spin-cw {
+  will-change: transform;
+  animation-name: aqOrbitSpinCW;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.aq-orbit-spin-ccw {
+  will-change: transform;
+  animation-name: aqOrbitSpinCCW;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.aq-orbit-ripple {
+  animation: aqOrbitRipple 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.aq-orbit-glow {
+  animation: aqOrbitGlowPulse 4.6s ease-in-out infinite;
+}
+
+.aq-orbit-bob {
+  will-change: transform;
+  animation: aqOrbitBob 4s ease-in-out infinite;
+}
+
+.aq-orbit-node-ring {
+  animation: aqOrbitNodeRing 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
